@@ -44,3 +44,10 @@ The trailing call is scheduled with `setTimeout`, so `flush()` and `cancel()` ex
 - `throttled.cancel()` — clears any pending trailing call and resets the cooldown.
 - `throttled.flush()` — runs the pending trailing call immediately and returns its value, or `undefined` if nothing was pending.
 - `ThrottledError` — an `Error` subclass reserved for strict-mode throttling; exported so consumers can feature-detect it.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
